@@ -28,6 +28,31 @@ const AuthProvider = ({ children }) => {
     return signOut(auth)
   }
 
+  useEffect(()=>{
+    setLoading(true);
+    const Unsubscribe = onAuthStateChanged(auth,currentUser=>{
+        setUser(currentUser);
+       
+        const userEmail = currentUser?.email || user?.email;
+        const loggedUser = {email:userEmail};
+        setLoading(false);
+
+        if(currentUser){
+          axios.post('http://localhost:5000/jwt',loggedUser,{withCredentials:true})
+          .then(res=>{
+            console.log('current user data',res.data);
+          })
+        }else{
+          axios.post('http://localhost:5000/Logout',loggedUser,{withCredentials:true})
+          .then(res=>{
+            console.log('token response', res.data);
+          })
+        }
+    })
+    return ()=>{
+        Unsubscribe();
+    }
+  },[])
 
   return null;
 };
