@@ -54,7 +54,19 @@ const AuthProvider = ({ children }) => {
     }
   },[])
 
-  return null;
+  const shareTools = {
+    user,
+    loading,
+    createUser,
+    loginUser,
+    setUser,
+    logOut
+  };
+  return (
+    <div>
+      <AuthContext.Provider value={shareTools}>{children}</AuthContext.Provider>
+    </div>
+  );
 };
 
 export default AuthProvider;
