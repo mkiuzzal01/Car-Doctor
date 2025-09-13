@@ -17,6 +17,21 @@ const useAxiosSecure = () => {
       (res) => {
         return res;
       },
+      (error) => {
+        console.log("error track in the interceptor", error.response);
+        if (error.response.status === 401 || error.response.status === 403) {
+          console.log("LogOut the user");
+          logOut()
+            .then(() => {
+                navigate('/Login');
+            })
+            .then((err) => {
+              console.error(err.message);
+            });
+        }
+      }
+    );
+  }, []);
 
   return axiosSecure;
 };
