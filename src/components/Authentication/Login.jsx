@@ -43,8 +43,53 @@ const Login = () => {
             <form onSubmit={handleLogin} className="card-body">
               <h1 className="text-3xl font-bold text-center">Sign In</h1>
               <div className="form-control">
-
-  return null;
+                <label className="label">
+                  <span className="label-text">Email</span>
+                </label>
+                <input
+                name="email"
+                  type="email"
+                  placeholder="email"
+                  className="input input-bordered"
+                  required
+                />
+              </div>
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text">Password</span>
+                </label>
+                <input
+                name="password"
+                  type="password"
+                  placeholder="password"
+                  className="input input-bordered"
+                  required
+                />
+                <label className="label">
+                  <a href="#" className="label-text-alt link link-hover">
+                    Forgot password?
+                  </a>
+                </label>
+              </div>
+              <div className="form-control mt-6 space-y-4">
+                <input
+                  type="submit"
+                  className="btn bg-orange-500 text-white"
+                  value="Sign In"
+                />
+                <p className="text-center">
+                  If you have not account?{" "}
+                  <Link to="/Registration" className="text-orange-600">
+                    Registration
+                  </Link>
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 };
 
 export default Login;
