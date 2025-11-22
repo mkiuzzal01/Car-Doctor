@@ -38,8 +38,51 @@ const Registration = () => {
           </div>
           <div className="card shrink-0 lg:w-1/2 border-2 bg-base-100">
             <form onSubmit={handleRegistration} className="card-body">
+              <h1 className="text-3xl font-bold text-center">Sign Up</h1>
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text">Name</span>
+                </label>
+                <input
+                  name="name"
+                  type="text"
+                  placeholder="Name"
+                  className="input input-bordered"
+                  required
+                />
+              </div>
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text">Email</span>
+                </label>
+                <input
+                  name="email"
+                  type="email"
+                  placeholder="email"
+                  className="input input-bordered"
+                  required
+                />
+              </div>
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text">Password</span>
+                </label>
+                <input
+                  name="password"
+                  type="password"
+                  placeholder="password"
+                  className="input input-bordered"
+                  required
+                />
+              </div>
+              <div className="form-control">
 
-  return null;
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 };
 
 export default Registration;
