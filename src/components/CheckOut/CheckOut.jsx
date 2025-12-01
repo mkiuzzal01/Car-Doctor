@@ -38,8 +38,50 @@ const CheckOut = () => {
       <div className="card w-full border-2 bg-base-300">
         <h1 className="text-center text-2xl font-semibold py-4">Books Service : {service?.title}</h1>
         <form onSubmit={handleOrder} className="card-body">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text">Name</span>
+              </label>
+              <input
+                defaultValue={user?.displayName}
+                name="name"
+                type="text"
+                placeholder="Name"
+                className="input input-bordered"
+                required
+              />
+            </div>
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text">Date</span>
+              </label>
+              <input
+                type="date"
+                name="date"
+                className="input input-bordered"
+                required
+              />
+            </div>
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text">Email</span>
+              </label>
+              <input
+                defaultValue={user?.email}
+                name="email"
+                type="email"
+                placeholder="Email"
+                className="input input-bordered"
+                required
+              />
+            </div>
 
-  return null;
+          </div>
+        </form>
+      </div>
+    </div>
+  );
 };
 
 export default CheckOut;
