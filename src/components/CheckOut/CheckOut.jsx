@@ -76,7 +76,36 @@ const CheckOut = () => {
                 required
               />
             </div>
-
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text">Due Amount</span>
+              </label>
+              <input
+                name="amount"
+                defaultValue={service.price}
+                type="text"
+                placeholder="Due Amount"
+                className="input input-bordered"
+                required
+              />
+              <label className="label">
+                <a href="#" className="label-text-alt link link-hover">
+                  Forgot password?
+                </a>
+              </label>
+            </div>
+          </div>
+          <div>
+            <textarea
+              className="input-bordered w-full textarea"
+              name="massage"
+              cols="30"
+              rows="10"
+              placeholder="Write Your text"
+            ></textarea>
+          </div>
+          <div className="form-control mt-6">
+              <input type="submit" className="btn bg-[#FF3811] text-white" value="Order Confirm" />
           </div>
         </form>
       </div>
